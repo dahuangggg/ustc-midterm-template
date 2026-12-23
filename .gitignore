@@ -31,3 +31,11 @@ fonts/
 signatures/
 build/
 *.synctex.gz(busy)
+.research/checkpoints/
+.research/cache/
+.research/review/
+.research/build/
+*.synctex(busy)
+_minted/
+_minted-*/
+svg-inkscape/
