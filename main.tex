@@ -39,7 +39,7 @@
 \newcommand{\xingkaiword}{\CJKfamily{xing}}
 % 封面指定文字使用固定的汉字间距（0.04em），不改变字形比例。
 \newcommand{\coverspacing}{\renewcommand{\CJKglue}{\hskip 0.04em\relax}}
-% 楷体：封面底部和“说明”页正文共用。
+% 封面底部署名用楷体。
 \newcommand{\kaishuword}{\CJKfamily{kai}}
 % 图题与表题：宋体加粗，字号比正文小 1 磅（ustcthesis 研究生模板为正文 12 磅、图表标题 11 磅）。
 \newcommand{\captionfont}{\bfseries\fontsize{9.5}{10.75}\selectfont}
@@ -130,7 +130,12 @@
 \newcommand{\coverfont}{\fontsize{22}{26}\selectfont}
 \newcommand{\cellfont}{\fontsize{10.5bp}{12}\selectfont}
 \tikzset{ktrule/.style={line width=.5bp}}
-\newcommand{\notefont}{\kaishuword\fontsize{18bp}{24bp}\selectfont}
+% 原表说明用华文楷体。未安装时沿用封面的楷体。
+\IfFontExistsTF{STKaiti}{
+  \newfontfamily\notelatin{STKaiti}
+  \setCJKfamilyfont{notekai}{STKaiti}
+  \newcommand{\notefont}{\notelatin\CJKfamily{notekai}}
+}{\newcommand{\notefont}{\kaishuword}}
 \newcommand{\pagebegin}{\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm,shift={(current page.north west)},every node/.style={inner sep=0pt,outer sep=0pt}]}
 \newcommand{\pageend}{\end{tikzpicture}\null\newpage}
 \newcommand{\kttext}[4]{\node[anchor=north west,text width=#3mm,align=left] at (#1,#2) {#4};}
@@ -603,12 +608,22 @@
 
 % ==================== 说明 ====================
 \pagebegin
-\centertext{105}{30}{70}{\bfseries\fontsize{22bp}{26bp}\selectfont 说\hspace{1.5em}明}
-\node[anchor=north west,text width=168mm,align=justify] at (21,53) {%
-  \notefont\setlength{\parindent}{2em}%
-  \indent 1.\quad 抓好研究生学位申请成果中期考核工作是保证研究生培养质量的一个重要环节。为加强对研究生培养的过程管理，规范研究生学位申请成果的中期进展报告，特印发此表。\par
-  2.\quad 研究生需在学科点内报告，听取意见，进行学位申请成果中期考核。\par
-  3.\quad 此表在研究生学位申请成果中期考核通过后经导师签字后，交培养单位研究生教学管理办公室存档。\par};
+% 标题有独立的段落缩进，按 WPS 中两个字的实际中心定位。
+\node[anchor=base] at (102.6,29.1) {\bfseries\fontsize{22bp}{26bp}\selectfont 说\hspace{1.5em}明};
+% 正文续行距纸边 21mm + 编号列表左缩进 21bp，编号再缩进 2 字。
+% 按原表固定换行，标点较密的两行压缩标点以保持右边界。
+\begin{scope}[yshift=-0.35mm]
+\tikzset{noteline/.style={anchor=base west,font=\notefont\fontsize{18bp}{24bp}\selectfont}}
+\foreach \n/\y in {1/50.6,2/94.6,3/116.6} {\node[noteline] at (41.1,\y) {\n.};}
+\node[noteline] at (50.2,50.6) {\makebox[138.8mm][s]{抓好研究生学位申请成果中期考核工作是保证研}};
+\node[noteline] at (28.4,61.6) {\makebox[160.6mm][s]{究生培养质量的一个重要环节。为加强对研究生培养的过}};
+\node[noteline] at (28.4,72.6) {\xeCJKsetup{PunctStyle=banjiao}\makebox[160.6mm][s]{程管理，规范研究生学位申请成果的中期进展报告，特印发}};
+\node[noteline] at (28.4,83.6) {此表。};
+\node[noteline] at (50.2,94.6) {\xeCJKsetup{PunctStyle=banjiao}\makebox[138.8mm][s]{研究生需在学科点内报告，听取意见，进行学位申}};
+\node[noteline] at (28.4,105.6) {请成果中期考核。};
+\node[noteline] at (50.2,116.6) {\makebox[138.8mm][s]{此表在研究生学位申请成果中期考核通过后经导}};
+\node[noteline] at (28.4,127.6) {师签字后，交培养单位研究生教学管理办公室存档。};
+\end{scope}
 \pageend
 
 % ==================== 一、简况 ====================
